@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quizzy — Trivia App</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">⚡ Quizzy</div>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+      </div>
+    </header>
+
+    <!-- SCREEN: HOME -->
+    <div class="screen active" id="homeScreen">
+      <div class="home-content">
+        <div class="home-badge">Test Your Knowledge</div>
+        <h1 class="home-title">
+          Ready to<br /><span class="accent">Quiz Up?</span>
+        </h1>
+        <p class="home-desc">
+          Choose a category, pick your difficulty, and see how many you can get
+          right!
+        </p>
+
+        <div class="setup-card">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <div class="option-grid" id="categoryGrid">
+              <button class="option-btn active" data-value="all">🌍 All</button>
+              <button class="option-btn" data-value="science">
+                🔬 Science
+              </button>
+              <button class="option-btn" data-value="history">
+                📜 History
+              </button>
+              <button class="option-btn" data-value="tech">
+                💻 Technology
+              </button>
+              <button class="option-btn" data-value="sports">⚽ Sports</button>
+              <button class="option-btn" data-value="geography">
+                🗺 Geography
+              </button>
+              <button class="option-btn" data-value="math">🔢 Math</button>
+              <button class="option-btn" data-value="entertainment">
+                🎬 Entertainment
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Difficulty</label>
+            <div class="option-grid three-col" id="difficultyGrid">
+              <button class="option-btn active" data-value="all">All</button>
+              <button class="option-btn easy" data-value="easy">Easy</button>
+              <button class="option-btn medium" data-value="medium">
+                Medium
+              </button>
+              <button class="option-btn hard" data-value="hard">Hard</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Number of Questions</label>
+            <div class="option-grid three-col" id="countGrid">
+              <button class="option-btn" data-value="5">5</button>
+              <button class="option-btn active" data-value="10">10</button>
+              <button class="option-btn" data-value="15">15</button>
+              <button class="option-btn" data-value="20">20</button>
+            </div>
+          </div>
+
+          <button class="btn-start" id="startBtn">Start Quiz ⚡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN: QUIZ -->
+    <div class="screen" id="quizScreen">
+      <div class="quiz-content">
+        <div class="quiz-topbar">
+          <div class="quiz-meta">
+            <span class="q-counter" id="qCounter">1 / 10</span>
+            <span class="q-category" id="qCategory">Science</span>
+          </div>
+          <div class="timer-wrap">
+            <div class="timer-bar-bg">
+              <div class="timer-bar" id="timerBar"></div>
+            </div>
+            <span class="timer-num" id="timerNum">15</span>
+          </div>
+          <div class="score-badge">Score: <span id="scoreDisplay">0</span></div>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-card" id="questionCard">
+          <div class="difficulty-tag" id="difficultyTag">Easy</div>
+          <h2 class="question-text" id="questionText">Question goes here?</h2>
+        </div>
+
+        <div class="answers-grid" id="answersGrid"></div>
+
+        <div class="quiz-feedback hidden" id="feedback">
+          <div class="feedback-icon" id="feedbackIcon"></div>
+          <div class="feedback-text" id="feedbackText"></div>
+          <button class="btn-next" id="nextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN: RESULTS -->
+    <div class="screen" id="resultsScreen">
+      <div class="results-content">
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+        <h2 class="result-title" id="resultTitle">Excellent!</h2>
+        <div class="result-score">
+          <span class="result-num" id="resultNum">0</span>
+          <span class="result-total" id="resultTotal">/ 10</span>
+        </div>
+        <div class="result-percent" id="resultPercent">0%</div>
+        <div class="result-message" id="resultMessage"></div>
+
+        <div class="results-breakdown" id="resultsBreakdown"></div>
+
+        <div class="result-actions">
+          <button class="btn-start" id="retryBtn">Try Again ⚡</button>
+          <button class="btn-outline" id="homeBtn">Change Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
